@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
 
 const TEXT_EFFECTS = [
   { id: 'typewriter', title: 'Typewriter', text: 'Synthesizing digital consciousness...' },
@@ -43,7 +42,7 @@ const Decoder = ({ text }: { text: string }) => {
     let iteration = 0;
     const interval = setInterval(() => {
       setDisplayedText(
-        text.split('').map((char, index) => {
+        text.split('').map((_, index) => {
           if (index < iteration) return text[index];
           return chars[Math.floor(Math.random() * chars.length)];
         }).join('')

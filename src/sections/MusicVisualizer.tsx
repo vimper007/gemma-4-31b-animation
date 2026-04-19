@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, Volume2 } from 'lucide-react';
 
@@ -9,47 +9,6 @@ export const MusicVisualizer = () => {
   const sourceRef = useRef<OscillatorNode | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const startAudio = () => {
-    if (!audioCtxRef.current) {
-      const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
-      
-      const oscillator = ctx.createOscillator();
-      const gainNode = ctx.createGain();
-      
-      oscillator.type = 'sawtooth';
-      oscillator.frequency.setValueAtTime(110, ctx.currentTime);
-      
-      gainNode.gain.setValueAtTime(0, ctx.currentTime);
-      
-      oscillator.connect(analyser);
-      analyser.connect(gainNode);
-      gainNode.connect(ctx.destination);
-      
-      oscillator.start();
-      
-      audioCtxRef.current = ctx;
-      analyserRef.current = analyser;
-      sourceRef.current = oscillator;
-    }
-
-    if (isPlaying) {
-      sourceRef.current?.connect(audioCtxRef.current!.destination); // actually we use gain node
-      // Just mute/unmute via gain for simplicity
-    }
-  };
-
-  const togglePlay = () => {
-    startAudio();
-    setIsPlaying(!isPlaying);
-    if (audioCtxRef.current && analyserRef.current) {
-      const gainNode = audioCtxRef.current.createGain(); // This is a bit simplified
-      // In a real app, I'd keep a reference to the gain node.
-    }
-  };
-
-  // Better audio implementation
   const handleToggle = () => {
     if (!audioCtxRef.current) {
       const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();

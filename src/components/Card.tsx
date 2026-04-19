@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useMousePosition } from '../hooks/useMousePosition';
+import { motion } from 'framer-motion';
 import { cn } from '../utils/cn';
 
 interface CardProps {
@@ -12,7 +11,6 @@ interface CardProps {
 }
 
 export const Card = ({ id, title, description, color, onSelect }: CardProps) => {
-  const { x, y } = useMousePosition();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const SECTIONS = ['Hero', 'Gallery', 'Data', 'Music', 'Text', 'Showcase'];

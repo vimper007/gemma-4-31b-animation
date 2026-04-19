@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useSpring } from 'framer-motion';
 import { useMousePosition } from '../hooks/useMousePosition';
 
@@ -29,22 +29,49 @@ export const Cursor = () => {
   }, []);
 
   const variants = {
-    default: { width: 20, height: 20, borderRadius: '50%', backgroundColor: 'white' },
-    pointer: { width: 60, height: 60, borderRadius: '50%', backgroundColor: 'rgba(168, 85, 247, 0.5)', border: '1px solid white' },
-    text: { width: 12, height: 24, borderRadius: '2px', backgroundColor: 'cyan' },
-    drag: { width: 40, height: 40, borderRadius: '8px', backgroundColor: 'white' },
+    default: { 
+      width: 20, 
+      height: 20, 
+      borderRadius: '50%', 
+      backgroundColor: 'white',
+      opacity: 1 
+    },
+    pointer: { 
+      width: 60, 
+      height: 60, 
+      borderRadius: '50%', 
+      backgroundColor: 'rgba(168, 85, 247, 0.5)', 
+      border: '1px solid white',
+      opacity: 1
+    },
+    text: { 
+      width: 12, 
+      height: 24, 
+      borderRadius: '2px', 
+      backgroundColor: 'cyan',
+      opacity: 1
+    },
+    drag: { 
+      width: 40, 
+      height: 40, 
+      borderRadius: '8px', 
+      backgroundColor: 'white',
+      opacity: 1
+    },
   };
 
   return (
     <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-[10000] mix-blend-difference"
+      className="fixed top-0 left-0 pointer-events-none z-[10000]"
       style={{
         x: mouseX,
         y: mouseY,
         translateX: '-50%',
         translateY: '-50%',
       }}
-      animate={variants[cursorState]}
+      initial="default"
+      animate={cursorState}
+      variants={variants}
       transition={{ type: 'spring', ...springConfig }}
     />
   );

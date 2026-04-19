@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useSpring, useMotionValue, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useSpring, useMotionValue } from 'framer-motion';
 
 export const MagneticButton = ({ children }: { children: React.ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);

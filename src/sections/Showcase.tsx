@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { MagneticButton } from '../components/MagneticButton';
 import { LiquidButton } from '../components/LiquidButton';
 
 export const Showcase = () => {
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    // we could add mouse parallax here too
-  };
-
+  
   const handleClick = (e: React.MouseEvent) => {
     const id = Date.now();
     setRipples((prev) => [...prev, { x: e.clientX, y: e.clientY, id }]);
