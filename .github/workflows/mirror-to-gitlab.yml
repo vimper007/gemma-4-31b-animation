@@ -1,0 +1,28 @@
+name: Mirror to GitLab
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone GitHub repo as bare mirror
+        run: |
+          git clone --bare https://github.com/vimper007/gemma-4-31b-animation.git repo.git
+
+      - name: Push branches and tags to GitLab
+        run: |
+          cd repo.git
+          git remote add gitlab https://oauth2:${GITLAB_TOKEN}@gitlab.com/vimper007/gemma-4-31b-animation.git
+
+          git push gitlab --prune '+refs/heads/*:refs/heads/*'
+          git push gitlab --prune '+refs/tags/*:refs/tags/*'
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
